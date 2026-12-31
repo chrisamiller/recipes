@@ -1,0 +1,7 @@
+# Only what the Dockerfile copies.
+*
+!app
+!static
+!requirements.txt
+!requirements-cloud.txt
+**/__pycache__

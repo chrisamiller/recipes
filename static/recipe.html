@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe</title>
+<link rel="icon" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/recipe.js"></script>
+</head>
+<body>
+<main>
+  <div class="toolbar" hidden>
+    <button id="grocery" class="primary"></button>
+    <span class="spacer"></span>
+    <button id="smaller" aria-label="Smaller text">A−</button>
+    <button id="larger" aria-label="Larger text">A+</button>
+    <a id="edit" class="button">Edit</a>
+    <button id="delete" class="danger">Delete</button>
+  </div>
+  <div id="recipe"></div>
+</main>
+</body>
+</html>

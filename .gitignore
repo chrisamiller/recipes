@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# Your recipes. The live copy is in Firestore.
+data/
+backups/
+migrate-recipes.json
+recipes-backup-*.json
+
+# Deploy settings and the API token; see deploy.env.example
+deploy.env
+
+# Project-local gcloud and Docker settings and logins (env.sh)
+.gcloud/
+.docker/

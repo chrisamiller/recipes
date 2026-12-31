@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes</title>
+<link rel="icon" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/home.js"></script>
+</head>
+<body>
+<main>
+  <input id="search" type="search" placeholder="Search by name, ingredient, or tag" aria-label="Search recipes" autocomplete="off">
+  <div id="tags" class="tags" role="group" aria-label="Filter by tag"></div>
+  <div id="cards" aria-live="polite"></div>
+  <p id="empty" class="empty" hidden></p>
+</main>
+</body>
+</html>

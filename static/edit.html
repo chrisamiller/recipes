@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a recipe</title>
+<link rel="icon" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/edit.js"></script>
+</head>
+<body>
+<main>
+  <h1 id="heading">Add a recipe</h1>
+  <section id="get" hidden>
+    <form id="from-url" class="row">
+      <input id="url" inputmode="url" placeholder="Paste a recipe’s web address" aria-label="Recipe web address" autocomplete="off">
+      <button class="primary">Get recipe</button>
+      <button id="by-hand" type="button">Type it in</button>
+    </form>
+    <details id="paste">
+      <summary>Paste the recipe as text</summary>
+      <p class="hint">Copy the recipe from a web page, or from Claude after it reads a photo. Keep the “Ingredients” and “Instructions” headings.</p>
+      <form id="from-text">
+        <textarea id="text" rows="9" aria-label="Recipe text"></textarea>
+        <p><button>Read this text</button></p>
+      </form>
+    </details>
+    <details id="setup">
+      <summary>Set up the “Save recipe” button for sites that block imports</summary>
+      <p>Some sites won’t let another server read their pages. This button reads the page you already have open in your browser.</p>
+      <p><b>On a computer:</b> drag <a id="bookmarklet" class="button">Save recipe</a> to your bookmarks bar. When you’re on a recipe page, click it.</p>
+      <p><b>On an iPad or iPhone:</b> <button id="copy" type="button">Copy the button’s code</button> Bookmark any page in Safari, edit that bookmark, and replace its address with the copied code. When you’re on a recipe page, choose the bookmark.</p>
+    </details>
+  </section>
+  <div id="status" role="status"></div>
+  <div class="editor" hidden>
+    <form id="form">
+      <label>Title <input name="title" required maxlength="300"></label>
+      <div role="group" aria-labelledby="tags-label">
+        <b id="tags-label">Tags</b> <span class="hint">Tap to add or remove.</span>
+        <div id="chosen"></div>
+        <details><summary>All tags</summary><div id="choices"></div></details>
+        <div class="row"><input id="own-tag" placeholder="Add your own tag" aria-label="Add your own tag" maxlength="40">
+          <button id="add-tag" type="button">Add tag</button></div>
+      </div>
+      <label>Ingredients <span class="hint">One per line. End a line with a colon to make it a heading, like “For the crust:”</span>
+        <textarea name="ingredients" rows="12"></textarea></label>
+      <label>Instructions <span class="hint">One step per line.</span>
+        <textarea name="instructions" rows="12"></textarea></label>
+      <label>Notes <textarea name="notes" rows="3"></textarea></label>
+      <div class="small">
+        <label>Makes <input name="servings" placeholder="8 servings"></label>
+        <label>Prep min <input name="prep_minutes" type="number" min="0"></label>
+        <label>Cook min <input name="cook_minutes" type="number" min="0"></label>
+        <label>Total min <input name="total_minutes" type="number" min="0"></label>
+      </div>
+      <label>Link to the original <input name="source_url" type="url" placeholder="https://"></label>
+      <label>Source name <input name="source_name" placeholder="A website, a cookbook, Grandma"></label>
+      <label>Photo address <input name="image_url" type="url" placeholder="https://"></label>
+      <div class="savebar"><button class="primary">Save recipe</button></div>
+    </form>
+    <section class="preview" aria-label="Preview"><p class="hint">Preview</p><div id="preview"></div></section>
+  </div>
+</main>
+</body>
+</html>
